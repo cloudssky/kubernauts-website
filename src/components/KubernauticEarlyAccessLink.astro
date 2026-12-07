@@ -1,0 +1,34 @@
+---
+import { kubernautic, type WebsiteLanguage } from '../data/kubernautic';
+
+interface Props {
+  lang: WebsiteLanguage;
+}
+const { lang } = Astro.props;
+const { earlyAccessUrl, earlyAccessLabel, newTab } = kubernautic[lang];
+---
+<a class="btn primary kubernautic-early-access" href={earlyAccessUrl} target="_blank" rel="noopener noreferrer">
+  {earlyAccessLabel} <span aria-hidden="true">↗</span><span class="sr-only">{newTab}</span>
+</a>
+
+<style>
+  .kubernautic-early-access {
+    position: relative;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 11px 16px;
+    gap: 12px;
+    color: #09222d;
+    border-bottom: 0;
+    font-size: 13px;
+    font-weight: 850;
+  }
+  .kubernautic-early-access:hover {
+    color: #09222d;
+    background: #8bece6;
+  }
+  .kubernautic-early-access:focus-visible {
+    outline: 2px solid #087c86;
+    outline-offset: 3px;
+  }
+</style>

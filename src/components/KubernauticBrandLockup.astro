@@ -1,0 +1,43 @@
+---
+import { kubernauticSignet } from '../data/kubernautic';
+
+interface Props {
+  heading: 'h2' | 'h3';
+}
+
+const { heading: Heading } = Astro.props;
+---
+<Heading class="innovation-brand-lockup innovation-brand-lockup--kubernautic">
+  <img class="innovation-brand-lockup__signet" src={kubernauticSignet} width="38" height="38" alt="" />
+  <span class="product-wordmark product-wordmark-kubernautic">Kubernautic</span>
+</Heading>
+
+<style>
+  /* Clouds Sky website, assets/site.css at bc5c82f. The original wordmark is styled text. */
+  .product-wordmark {
+    display: inline-block;
+    min-width: 0;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 850;
+    letter-spacing: -.055em;
+    line-height: 1.15;
+    color: #e9faff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    white-space: nowrap;
+  }
+  .product-wordmark-kubernautic {
+    background: linear-gradient(100deg,#49baff 0%,#5fe4d2 34%,#37cfd9 56%,#efb74f 83%,#ff9e6e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (max-width: 380px) {
+    .product-wordmark { font-size: 1.42rem; }
+  }
+  @media (forced-colors: active) {
+    .product-wordmark-kubernautic {
+      background: none;
+      -webkit-text-fill-color: CanvasText;
+    }
+  }
+</style>

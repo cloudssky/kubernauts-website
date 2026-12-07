@@ -1,35 +1,33 @@
 ---
 import OpenKubesWordmark from './OpenKubesWordmark.astro';
-import FamilyWordmark from './FamilyWordmark.astro';
+import KubernauticBrandLockup from './KubernauticBrandLockup.astro';
+import KubernauticEarlyAccessBanner from './KubernauticEarlyAccessBanner.astro';
+import KubernauticEarlyAccessLink from './KubernauticEarlyAccessLink.astro';
+import { kubernautic, kubernauticSignet } from '../data/kubernautic';
 interface Props { lang: 'de'|'en'; }
 const { lang } = Astro.props;
 const de = lang === 'de';
+const product = kubernautic[lang];
 const copy = de ? {
  eyebrow:'ZWEI PRODUKTE · EINE ENGINEERING-DNA',
- intro:'Unsere Arbeit endet nicht bei Beratung und Betrieb. Mit OpenKubes entwickeln wir offene Plattformarchitektur. Mit Kubernautic erforschen wir KI-gestützte Operations — unabhängig positioniert, technisch verbunden.',
+ intro:'Unsere Arbeit endet nicht bei Beratung und Betrieb. Mit OpenKubes entwickeln wir offene Plattformarchitektur. Mit Kubernautic verbinden wir Kubernetes-Services mit einer eigenständigen Vision für KI-gestützten Betrieb.',
  foundation:'OPEN SOURCE · SOVEREIGN PLATFORMS',
  okName:'Das Framework für Kubernetes-Plattformen',
  okDesc:'OpenKubes definiert einen offenen Ansatz für den Aufbau souveräner, kontrollierbarer Kubernetes-Distributionen — mit Architekturentscheidungen, deklarativen Verträgen und nachvollziehbarer Governance.',
  okTags:['Contracts First','Architecture as Code','Human Governance'],
  okAction:'OpenKubes entdecken',
- aiName:'Intelligence für Kubernetes Operations',
- aiDesc:'Kubernautic verbindet Observability, kontextbasierte Analyse und kontrollierte Handlungsempfehlungen zu einem AI-nativen Operations-Konzept — mit Menschen in der Entscheidungsschleife.',
- aiTags:['Observe & Reason','Governed Actions','Human in Control'],
  aiAction:'Kubernautic entdecken',
- note:'OpenKubes ist unser offenes Plattform-Framework. Kubernautic ist unsere eigenständige Agentic-AI-Produktinitiative.'
+ note:'OpenKubes ist unser offenes Plattform-Framework. Kubernautic verbindet Kubernetes-Services mit einer eigenständigen Plattformvision.'
 } : {
  eyebrow:'TWO PRODUCTS · ONE ENGINEERING DNA',
- intro:'Our work goes beyond consulting and operations. With OpenKubes, we develop open platform architecture. With Kubernautic, we explore AI-assisted operations — independently positioned, technically connected.',
+ intro:'Our work goes beyond consulting and operations. With OpenKubes, we develop open platform architecture. With Kubernautic, we combine Kubernetes services with a distinct vision for AI-assisted operations.',
  foundation:'OPEN SOURCE · SOVEREIGN PLATFORMS',
  okName:'The framework for Kubernetes platforms',
  okDesc:'OpenKubes defines an open approach for building sovereign, controllable Kubernetes distributions — using architecture decisions, declarative contracts and evidence-driven governance.',
  okTags:['Contracts First','Architecture as Code','Human Governance'],
  okAction:'Explore OpenKubes',
- aiName:'Intelligence for Kubernetes operations',
- aiDesc:'Kubernautic brings together observability, contextual analysis and governed recommendations in an AI-native operations concept — keeping humans in the decision loop.',
- aiTags:['Observe & Reason','Governed Actions','Human in Control'],
  aiAction:'Explore Kubernautic',
- note:'OpenKubes is our open platform framework. Kubernautic is our distinct agentic AI product initiative.'
+ note:'OpenKubes is our open platform framework. Kubernautic combines Kubernetes services with a distinct platform vision.'
 };
 ---
 <div class="innovation-intro">
@@ -59,21 +57,23 @@ const copy = de ? {
   <article class="innovation-card innovation-card--kubernautic">
     <div class="innovation-art innovation-art--kubernautic" aria-hidden="true">
       <div class="innovation-art__mesh"></div>
-      <div class="innovation-art__ai-rings"><img class="innovation-art__product-logo innovation-art__product-logo--kubernautic" src="/brand/kubernautic-mark-v2.svg" alt="" width="150" height="150" loading="lazy" /></div>
-      <span class="innovation-art__stamp innovation-art__stamp--first">OBSERVE · REASON</span>
-      <span class="innovation-art__stamp innovation-art__stamp--second">HUMAN IN CONTROL</span>
+      <div class="innovation-art__ai-rings"><img class="innovation-art__product-logo innovation-art__product-logo--kubernautic" src={kubernauticSignet} alt="" width="150" height="150" loading="lazy" /></div>
+      <span class="innovation-art__stamp innovation-art__stamp--first">{product.observe}</span>
+      <span class="innovation-art__stamp innovation-art__stamp--second">{product.humanControl}</span>
     </div>
     <div class="innovation-card__body">
       <p class="innovation-card__kicker">AGENTIC AI · OPERATIONS</p>
-      <h3 class="innovation-brand-lockup innovation-brand-lockup--kubernautic">
-        <img class="innovation-brand-lockup__signet innovation-brand-lockup__signet--kubernautic" src="/brand/kubernautic-mark-v2.svg" width="38" height="38" alt="" />
-        <FamilyWordmark name="kubernautic" theme="dark" />
-      </h3>
-      <h4>{copy.aiName}</h4>
-      <p>{copy.aiDesc}</p>
-      <ul>{copy.aiTags.map(tag=><li>{tag}</li>)}</ul>
-      <a href={'/'+lang+'/kubernautic/'} target="_blank" rel="noopener noreferrer">{copy.aiAction} <span aria-hidden="true">↗</span></a>
+      <KubernauticBrandLockup heading="h3" />
+      <h4>{product.headline}</h4>
+      <p class="kubernautic-supporting-claim">{product.supportingClaim}</p>
+      <p>{product.intro} {product.scope}</p>
+      <ul>{product.capabilities.map(tag=><li>{tag}</li>)}</ul>
+      <div class="kubernautic-card-actions">
+        <KubernauticEarlyAccessLink lang={lang} />
+        <a href={'/'+lang+'/kubernautic/'} target="_blank" rel="noopener noreferrer">{copy.aiAction} <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </article>
 </div>
+<KubernauticEarlyAccessBanner lang={lang} />
 <p class="innovation-note">{copy.note}</p>
