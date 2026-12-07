@@ -31,15 +31,11 @@ The production corporate website remains untouched.
 - The bilingual site header and footer currently use real SVG signet plus styled live HTML text for crisp responsiveness and accessibility.
 - Do not ship brand assets as final before checking icon shape, color consistency, legibility, and trademark conflicts.
 
-## Brand System v2 — shared wordmark palette (November 2026)
-- Shared per-letter brand component: `src/components/FamilyWordmark.astro`.
-- Use `name="kubernauts"` or `name="kubernautic"` with `theme="light"|"dark"`.
-- Both products use a left-to-right blue → cyan → teal → green → yellow → orange spectrum, inspired by the OpenKubes visual identity.
-- **Kubernauts** retains its rounded, compass-like hexagon signet.
-- **Kubernautic** retains its separate square K mark on its own product website.
-- Light-background palette uses darker accessible shades; dark-background palette uses brighter shades.
-- Site lettermarks are live text and therefore responsive and selectable. The Illustrator/SVG export remains a separate task.
-- The website retains `noindex` while the relaunch is in development. Verify against the actual kubernautic.com master brand asset before final release.
+## Kubernauts and Kubernautic wordmarks
+
+- Kubernauts uses `src/components/FamilyWordmark.astro` with `name="kubernauts"` and the light or dark theme.
+- Kubernautic uses `public/brand/kubernautic-mark-v2.svg` and the Clouds Sky gradient wordmark in `src/components/KubernauticBrandLockup.astro`. The Clouds Sky wordmark is styled text, so the component carries over the original gradient stops and typography.
+- The signet bytes match both published sources. Keep the SVG view box and colors intact. Use the lockup on the existing dark product surface. [Clouds Sky artwork](https://github.com/cloudssky/cloudssky-website/blob/bc5c82f19d396fb01174123f8cb35c293b82413b/public/brand/kubernautic-mark-v2.svg) · [Clouds Sky wordmark stylesheet](https://github.com/cloudssky/cloudssky-website/blob/bc5c82f19d396fb01174123f8cb35c293b82413b/assets/site.css) · [Kubernautic signet](https://kubernautic.com/kubernautic-mark.svg)
 
 ## Approved OpenKubes Cube v2
 The eight-color study at `public/brand/openkubes-cube-v2.svg` was selected for the Kubernauts Platforms & Innovation showcase on 2026-11-08. The prior `openkubes-cube-illustration.svg` remains as V1 reference. Both hero artwork and small wordmark signet in `InnovationPlatforms.astro` use V2. This applies to the Kubernauts website; updating the independent OpenKubes master identity requires a separate decision.

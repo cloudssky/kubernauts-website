@@ -218,8 +218,8 @@ section[id]{scroll-margin-top:100px}
 .innovation-card__body>p:not(.innovation-card__kicker){font-size:13.5px;line-height:1.8;color:#5c7082;margin:0 0 18px}
 .innovation-card__body ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:auto 0 27px;padding:12px 0 0}
 .innovation-card__body li{background:#edf4f6;color:#355466;border:1px solid #e4ecef;padding:7px 10px;border-radius:4px;font-size:10.5px;font-weight:750}
-.innovation-card__body a{align-self:flex-start;color:#0c6271;font-size:13px;font-weight:850;border-bottom:1px solid #7ab8b6;padding:0 0 6px}
-.innovation-card__body a:hover{color:#097f8c}
+.innovation-card__body a:not(.kubernautic-early-access){align-self:flex-start;color:#0c6271;font-size:13px;font-weight:850;border-bottom:1px solid #7ab8b6;padding:0 0 6px}
+.innovation-card__body a:not(.kubernautic-early-access):hover{color:#097f8c}
 .innovation-note{font-size:12px;color:#718596;margin:23px 0 0;line-height:1.7}
 @media(max-width:880px){.innovation-grid{grid-template-columns:1fr}.innovation-intro{grid-template-columns:1fr;gap:7px}.innovation-art{height:260px}}
 @media(max-width:520px){.innovation-card__body{padding:25px 23px}.innovation-art{height:225px}.ok-stack{transform:scale(.84)}.ai-core{transform:scale(.8)}}
@@ -732,11 +732,10 @@ section[id]{scroll-margin-top:100px}
 .openkubes-wordmark--light>span:nth-child(10){color:#1c354a}
 .ok-overview__seal .openkubes-wordmark{font-size:clamp(29px,3.3vw,43px)}
 
-/* Brand System v2: a consistent OpenKubes-inspired rainbow across complete
-   Kubernauts / Kubernautic names; contrast-adjusted for light backgrounds. */
+/* Brand System v2: the Kubernauts wordmark on light and dark surfaces. */
 .family-wordmark{display:inline-flex;align-items:baseline;white-space:nowrap;vertical-align:baseline;font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
 .family-wordmark__letters{display:inline-flex;align-items:baseline;white-space:nowrap;font:inherit;letter-spacing:inherit;line-height:inherit}
-.family-wordmark__char,.family-wordmark__dot{font:inherit;line-height:inherit;letter-spacing:inherit}
+.family-wordmark__char{font:inherit;line-height:inherit;letter-spacing:inherit}
 .family-wordmark--light .family-wordmark__char--1{color:#1475BC}
 .family-wordmark--light .family-wordmark__char--2{color:#1888CA}
 .family-wordmark--light .family-wordmark__char--3{color:#159AC0}
@@ -747,7 +746,6 @@ section[id]{scroll-margin-top:100px}
 .family-wordmark--light .family-wordmark__char--8{color:#9B7714}
 .family-wordmark--light .family-wordmark__char--9{color:#BA6815}
 .family-wordmark--light .family-wordmark__char--10{color:#C2511B}
-.family-wordmark--light .family-wordmark__char--11{color:#C44D27}
 .family-wordmark--dark .family-wordmark__char--1{color:#35A9F5}
 .family-wordmark--dark .family-wordmark__char--2{color:#43BCF8}
 .family-wordmark--dark .family-wordmark__char--3{color:#54C9E8}
@@ -758,15 +756,8 @@ section[id]{scroll-margin-top:100px}
 .family-wordmark--dark .family-wordmark__char--8{color:#E7CA45}
 .family-wordmark--dark .family-wordmark__char--9{color:#FFAB36}
 .family-wordmark--dark .family-wordmark__char--10{color:#FF822B}
-.family-wordmark--dark .family-wordmark__char--11{color:#FF6F35}
-.family-wordmark__dot{color:#13283B}
-.family-wordmark--dark .family-wordmark__dot{color:#FFFFFF}
 .innovation-card__body h3 .family-wordmark{font-size:clamp(28px,3vw,39px);font-weight:850;letter-spacing:-.055em}
-.innovation-card__body h3 .family-wordmark--kubernautic{font-size:clamp(26px,2.8vw,37px)}
 .brand-logo .brand-type .family-wordmark,.footer-brand .brand-type .family-wordmark{font-size:inherit;font-weight:inherit;letter-spacing:inherit}
-@media(max-width:520px){
- .innovation-card__body h3 .family-wordmark--kubernautic{font-size:clamp(23px,6.5vw,32px)}
-}
 
 /* Product wordmarks match the dark Brand System v2 preview, not muted light type. */
 .innovation-brand-lockup{
@@ -784,7 +775,6 @@ section[id]{scroll-margin-top:100px}
   display:inline-flex;align-items:center;justify-content:center;flex:0 0 37px;
   width:37px;height:37px;color:#48dad4;
 }
-.innovation-brand-lockup__signet--kubernautic svg{display:block;width:36px;height:36px}
 .innovation-brand-lockup__signet--openkubes{font-size:33px;line-height:1;color:#2fc8e5}
 .innovation-brand-lockup .openkubes-wordmark>span:last-child{color:#fff}
 @media(max-width:520px){
@@ -792,7 +782,6 @@ section[id]{scroll-margin-top:100px}
  .innovation-brand-lockup .family-wordmark,
  .innovation-brand-lockup .openkubes-wordmark{font-size:clamp(16px,5vw,23px)!important}
  .innovation-brand-lockup__signet{flex-basis:30px;width:30px;height:30px}
- .innovation-brand-lockup__signet--kubernautic svg{width:30px;height:30px}
 }
 
 /* Header v2: vivid OpenKubes rainbow with subtle dark separation on the light header. */
@@ -810,7 +799,6 @@ section[id]{scroll-margin-top:100px}
 .innovation-art__product-logo--kubernautic{width:146px;height:146px;border-radius:21px}
 .innovation-brand-lockup__signet{object-fit:contain;display:block;width:38px;height:38px;flex:0 0 38px}
 .innovation-brand-lockup__signet--openkubes{filter:drop-shadow(0 0 5px #17adba40)}
-.innovation-brand-lockup__signet--kubernautic{border-radius:8px}
 @media(max-width:520px){.innovation-art__product-logo--openkubes{width:174px;height:170px}.innovation-art__ai-rings{transform:scale(.8)}.innovation-brand-lockup__signet{width:30px;height:30px;flex:0 0 30px}}
 
 /* Kubernetes consulting SEO v1.0: linked expertise and accessible FAQ */
@@ -899,7 +887,7 @@ section[id]{scroll-margin-top:100px}
 .products-featured__visual .products-featured__signet{display:block;object-fit:contain;flex:none}
 .products-featured__signet--openkubes{width:148px;height:148px;filter:drop-shadow(0 13px 18px rgba(0,211,233,.24))}
 .products-featured__signet-ring{width:150px;height:150px;flex:none;display:grid;place-items:center;border:1px solid #26778a;border-radius:50%;background:radial-gradient(circle,#0e3949 0%,#0b2439 65%,transparent 80%);box-shadow:0 0 0 13px #11d4d40c,0 0 38px #12dddd22}
-.products-featured__signet--kubernautic{width:110px;height:110px;border-radius:16px;filter:drop-shadow(0 8px 15px rgba(0,220,226,.16))}
+.products-featured__signet--kubernautic{width:148px;height:148px;filter:drop-shadow(0 8px 15px rgba(0,220,226,.16))}
 
 /* Careers — focused enterprise recruitment landing pages */
 .career-page{background:#f5f9fb;color:#142c41}
@@ -1172,3 +1160,10 @@ section[id]{scroll-margin-top:100px}
 .nav-industries__menu small{display:block;color:#6b8393;margin-top:5px;font-size:11px}
 .nav-industries__menu .nav-industries__all{display:flex;justify-content:space-between;background:#e9f4f6;font-weight:850;color:#0b7080;margin-bottom:4px}
 .site-header .nav-industries>summary:hover,.site-header .nav-industries[open]>summary{color:#62e2d8}
+
+/* Kubernautic placement on the two platform cards. */
+.kubernautic-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.kubernautic-card-actions .products-featured__link,
+.innovation-card__body .kubernautic-card-actions a:not(.kubernautic-early-access){align-self:center}
+.innovation-card--kubernautic .kubernautic-supporting-claim,
+.products-featured__card--ai .kubernautic-supporting-claim{color:#294457;font-weight:750;margin-bottom:8px}

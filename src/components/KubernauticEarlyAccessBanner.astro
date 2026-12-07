@@ -1,0 +1,76 @@
+---
+import { kubernautic, kubernauticSignet, type WebsiteLanguage } from '../data/kubernautic';
+import KubernauticEarlyAccessLink from './KubernauticEarlyAccessLink.astro';
+
+interface Props {
+  lang: WebsiteLanguage;
+}
+const { lang } = Astro.props;
+const copy = kubernautic[lang];
+---
+<section class="early-access-banner" aria-labelledby="kubernautic-early-access-title">
+  <img src={kubernauticSignet} width="78" height="78" loading="lazy" decoding="async" alt="" />
+  <div>
+    <h3 id="kubernautic-early-access-title">{copy.bannerHeading}</h3>
+    <p>{copy.bannerBody}</p>
+  </div>
+  <KubernauticEarlyAccessLink lang={lang} />
+</section>
+
+<style>
+  .early-access-banner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: start;
+    gap: clamp(16px, 2.5vw, 28px);
+    margin-top: 24px;
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid #274c61;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at 5% 50%, #153b4c, #071421 72%);
+    color: #f5fbff;
+  }
+  .early-access-banner img {
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px #17adba40);
+  }
+  h3 {
+    margin: 0 0 8px;
+    color: #f5fbff;
+    font-size: clamp(21px, 3vw, 30px);
+    letter-spacing: -.035em;
+    line-height: 1.16;
+  }
+  p {
+    margin: 0;
+    color: #b7cbd7;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .early-access-banner :global(.kubernautic-early-access:focus-visible) {
+    outline-color: #9df9f4;
+  }
+  @media (max-width: 760px) {
+    .early-access-banner {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .early-access-banner :global(.kubernautic-early-access) {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 480px) {
+    .early-access-banner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .early-access-banner img {
+      width: 56px;
+      height: 56px;
+    }
+    .early-access-banner :global(.kubernautic-early-access) {
+      grid-column: 1;
+    }
+  }
+</style>
