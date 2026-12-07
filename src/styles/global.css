@@ -886,7 +886,6 @@ section[id]{scroll-margin-top:100px}
 /* Product overview: reuse exact homepage brand assets instead of OK/K placeholders. */
 .products-featured__visual .products-featured__signet{display:block;object-fit:contain;flex:none}
 .products-featured__signet--openkubes{width:148px;height:148px;filter:drop-shadow(0 13px 18px rgba(0,211,233,.24))}
-.products-featured__signet-ring{width:150px;height:150px;flex:none;display:grid;place-items:center;border:1px solid #26778a;border-radius:50%;background:radial-gradient(circle,#0e3949 0%,#0b2439 65%,transparent 80%);box-shadow:0 0 0 13px #11d4d40c,0 0 38px #12dddd22}
 .products-featured__signet--kubernautic{width:148px;height:148px;filter:drop-shadow(0 8px 15px rgba(0,220,226,.16))}
 
 /* Careers — focused enterprise recruitment landing pages */

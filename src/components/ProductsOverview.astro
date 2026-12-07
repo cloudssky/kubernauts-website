@@ -42,7 +42,10 @@ const path='/'+lang+'/contact/';
           </div>
         </article>
         <article class="products-featured__card products-featured__card--ai">
-          <div class="products-featured__visual"><span class="products-featured__signet-ring"><img class="products-featured__signet products-featured__signet--kubernautic" src={kubernauticSignet} alt="" width="130" height="130" loading="lazy" /></span><span>{product.visualLabel}</span></div>
+          <div class="products-featured__visual">
+            <img class="products-featured__signet products-featured__signet--kubernautic" src={kubernauticSignet} alt="" width="148" height="148" loading="lazy" />
+            <span>{product.visualLabel}</span>
+          </div>
           <div class="products-featured__body">
             <KubernauticBrandLockup heading="h2" />
             <h3>{product.headline}</h3>
