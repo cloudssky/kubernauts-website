@@ -1,0 +1,71 @@
+---
+import { navigation } from '../data/navigation';
+import NavigationIcon from './NavigationIcon.astro';
+
+interface Props {
+  lang: 'de' | 'en';
+  variant: 'desktop' | 'mobile';
+}
+
+const { lang, variant } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const currentPath = pathname.slice(3);
+const active = navigation.find(({ sections }) => sections.some(path => currentPath.startsWith(path)));
+const legal = { '/imprint/': '/impressum/', '/privacy/': '/datenschutz/' };
+const localize = (href: string) => !href.startsWith('/') ? href :
+  '/' + lang + (lang === 'de' ? legal[href as keyof typeof legal] ?? href : href);
+const current = (href: string) => localize(href) === pathname ? 'page' : undefined;
+---
+<ul class="mega-menus">
+  {navigation.map(({ id, label, featured, groups }) => {
+    const panelId = variant + '-mega-' + id;
+    return (
+      <li>
+        <details class:list={['mega-menu', { 'is-current-section': active?.id === id }]}
+          name={variant + '-mega-menus'} data-mega-menu={id}>
+          <summary class="mega-trigger" aria-controls={panelId}>
+            {label[lang]}
+            <svg class="mega-chevron" aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </summary>
+          <div class="mega-panel" id={panelId}>
+            <div class="mega-featured">
+              {featured.map(({ href, title, description, icon }) => {
+                const external = href.startsWith('https://');
+                return (
+                  <a class="mega-feature" href={localize(href)} aria-current={current(href)}
+                    target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+                    <span class="mega-icon"><NavigationIcon name={icon} /></span>
+                    <span class="mega-copy">
+                      <strong>{title[lang]}</strong>
+                      <span>{description[lang]}</span>
+                      {external && <span class="sr-only">{lang === 'de' ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab'}</span>}
+                    </span>
+                    <span class="mega-arrow" aria-hidden="true">{external ? '↗' : '→'}</span>
+                  </a>
+                );
+              })}
+            </div>
+            <div class="mega-groups">
+              {groups.map(({ title, links }, index) => {
+                const heading = panelId + '-group-' + index;
+                return (
+                  <div class="mega-group">
+                    <p class="mega-group-title" id={heading}>{title[lang]}</p>
+                    <ul aria-labelledby={heading}>
+                      {links.map(({ href, title }) => (
+                        <li><a href={localize(href)} aria-current={current(href)}>{title[lang]}</a></li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </details>
+      </li>
+    );
+  })}
+</ul>
