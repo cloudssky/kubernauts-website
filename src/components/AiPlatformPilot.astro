@@ -1,0 +1,241 @@
+---
+interface Props {
+  lang: 'en' | 'de';
+}
+
+const { lang } = Astro.props;
+const copy = lang === 'de' ? {
+  heading: 'KI entwickeln. Überall.',
+  serviceStatus: 'Engineering-Leistungen · Individuell vereinbart',
+  intro: 'Von der Integration von KI-Agenten bis zum souveränen Betrieb auf Ihrer Infrastruktur.',
+  cards: [
+    {
+      topics: 'Agentic AI · MCP · Context Engineering',
+      description: 'Wir entwickeln KI-Agenten für Ihre Geschäftsprozesse. Gemeinsam prüfen wir, wie das Model Context Protocol (MCP) und Context Engineering den Zugriff auf Werkzeuge und Geschäftsdaten kontrollierbar machen.',
+      link: 'AI Engineering entdecken',
+    },
+    {
+      topics: 'Kubernetes · GitOps · KI-gestütztes DevSecOps',
+      description: 'Wir bauen und automatisieren Kubernetes-Plattformen mit GitOps. Wir prüfen, wo KI bei Reviews, Tests und Sicherheitsprüfungen helfen kann. Freigaben bleiben bei Ihrem Team.',
+      link: 'Platform Engineering entdecken',
+    },
+    {
+      topics: 'GPU-Workloads · Private AI · Sovereign AI',
+      description: 'Wir planen und betreiben Kubernetes-Umgebungen für KI-Workloads. Gemeinsam legen wir fest, wo Modelle und Daten laufen, etwa im eigenen Rechenzentrum, und wer den Betrieb übernimmt.',
+      link: 'AI & MLOps entdecken',
+    },
+  ],
+  productStatus: 'Produkt in Entwicklung',
+  product: 'Kubernautic entwickelt eine KI-gestützte Multi-Cluster-Plattform für Kubernetes. Die geschützte Vorschau zeigt, wie Teams Störungen künftig anhand von Belegen untersuchen können.',
+  productLink: 'Kubernautic kennenlernen',
+} : {
+  heading: 'Engineering AI. Anywhere.',
+  serviceStatus: 'Engineering services · Individually scoped',
+  intro: 'From integrating AI agents to running sovereign AI on your infrastructure.',
+  cards: [
+    {
+      topics: 'Agentic AI · MCP · Context Engineering',
+      description: 'We build AI agents for your business workflows. Together we assess how the Model Context Protocol (MCP) and context engineering can govern access to tools and business data.',
+      link: 'Explore AI Engineering',
+    },
+    {
+      topics: 'Kubernetes · GitOps · AI-assisted DevSecOps',
+      description: 'We build and automate Kubernetes platforms with GitOps. We assess where AI can help with reviews, tests and security checks while your team retains approval.',
+      link: 'Explore Platform Engineering',
+    },
+    {
+      topics: 'GPU workloads · Private AI · Sovereign AI',
+      description: 'We design and operate Kubernetes environments for AI workloads. Together we decide where models and data run, including on premises, and who operates them.',
+      link: 'Explore AI & MLOps',
+    },
+  ],
+  productStatus: 'Product in development',
+  product: 'Kubernautic is developing an AI-assisted multi-cluster platform for Kubernetes. Its protected preview illustrates how teams could investigate incidents using evidence.',
+  productLink: 'Discover Kubernautic',
+};
+
+const pillars = [
+  { title: 'AI Engineering', artwork: 'ai-engineering', route: 'services/enterprise-ai-engineering/' },
+  { title: 'Platform Engineering', artwork: 'platform-engineering', route: 'kubernauts-kubernetes-services/platform-engineering/' },
+  { title: 'AI Infrastructure', artwork: 'ai-infrastructure', route: 'kubernauts-kubernetes-services/ai-mlops-services/' },
+];
+---
+
+<section class="section dark ai-pilot" aria-labelledby="ai-platform-heading">
+  <div class="wrap">
+    <header class="ai-pilot__intro">
+      <p class="eyebrow">{copy.serviceStatus}</p>
+      <h2 id="ai-platform-heading">{copy.heading}</h2>
+      <p>{copy.intro}</p>
+    </header>
+
+    <div class="ai-pilot__grid">
+      {pillars.map(({ title, artwork, route }, index) => (
+        <article class="ai-pilot__pillar">
+          <div class="ai-pilot__stage">
+            {index < pillars.length - 1 && (
+              <svg class="ai-pilot__connector" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M0 17h20c13 0 14-9 27-9h6c13 0 14 9 27 9h20" vector-effect="non-scaling-stroke" />
+              </svg>
+            )}
+            <div class="ai-pilot__motif">
+              <img src={`/ai-platform/${artwork}.svg`} alt="" width="336" height="214" loading="lazy" decoding="async" />
+              {index === 0 && (
+                <img class="ai-pilot__signet" src="/ai-platform/okai-signet.svg" alt="OKAI" width="32" height="32" loading="lazy" decoding="async" />
+              )}
+            </div>
+          </div>
+          <div class="ai-pilot__card">
+            <h3>{title}</h3>
+            <p class="ai-pilot__topics">{copy.cards[index].topics}</p>
+            <p>{copy.cards[index].description}</p>
+            <a class="ai-pilot__link" href={`/${lang}/${route}`}>{copy.cards[index].link} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="ai-pilot__outlook">
+      <div>
+        <p class="eyebrow">{copy.productStatus}</p>
+        <p>{copy.product}</p>
+      </div>
+      <a class="ai-pilot__link" href={`/${lang}/kubernautic/`}>{copy.productLink} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-pilot {
+    padding-block: clamp(42px, 5vw, 72px);
+    background: radial-gradient(ellipse at 50% 30%, #142c42, #0c192b 72%);
+  }
+  .ai-pilot__intro h2 {
+    margin: 10px 0 12px;
+    text-wrap: balance;
+  }
+  .ai-pilot__intro > p:last-child {
+    margin: 0;
+    max-width: 62ch;
+    color: #bfd2df;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.55;
+  }
+  .ai-pilot__grid {
+    --pillar-gap: clamp(12px, 2vw, 22px);
+    --motif-width: 368px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pillar-gap);
+    margin-top: 6px;
+  }
+  .ai-pilot__pillar {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+  }
+  .ai-pilot__stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+  }
+  .ai-pilot__motif {
+    position: relative;
+    width: min(100%, var(--motif-width));
+    aspect-ratio: 336 / 214;
+  }
+  .ai-pilot__motif > img:first-child {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ai-pilot__signet {
+    position: absolute;
+    top: 37.85%;
+    left: 50%;
+    width: 11.9%;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+  .ai-pilot__connector {
+    position: absolute;
+    /* The motifs share ports at x=37/299 and y=149 in a 336 × 214 viewBox. */
+    top: calc(69.626% - 17px);
+    left: calc(50% + min(100%, var(--motif-width)) * .38988);
+    width: calc(100% + var(--pillar-gap) - min(100%, var(--motif-width)) * .77976);
+    height: 18px;
+    fill: none;
+    stroke: #67eee4;
+    stroke-width: 1.25;
+    opacity: .76;
+    pointer-events: none;
+  }
+  .ai-pilot__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: clamp(16px, 2.2vw, 25px);
+    border: 1px solid #33586e;
+    border-top-color: #69c5d1;
+    border-radius: 12px;
+    background: #102538;
+  }
+  .ai-pilot__card h3,
+  .ai-pilot__card p,
+  .ai-pilot__outlook p {
+    margin: 0;
+  }
+  .ai-pilot__card h3 {
+    font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+    line-height: 1.22;
+    letter-spacing: -.03em;
+  }
+  .ai-pilot__card p,
+  .ai-pilot__outlook p:not(.eyebrow) {
+    max-width: 78ch;
+    color: #bfd2df;
+    line-height: 1.55;
+  }
+  .ai-pilot__card .ai-pilot__topics {
+    color: #8de6ed;
+    font-size: .83rem;
+    font-weight: 750;
+  }
+  .ai-pilot__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    min-height: 44px;
+    color: #9af4ef;
+    font-size: .87rem;
+    font-weight: 800;
+  }
+  .ai-pilot__card .ai-pilot__link { margin-top: auto; }
+  .ai-pilot__link:hover { text-decoration: underline; }
+  .ai-pilot__link:focus-visible {
+    outline: 2px solid #9af4ef;
+    outline-offset: 3px;
+  }
+  .ai-pilot__outlook {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 26px;
+    margin-top: 18px;
+    padding: 14px clamp(16px, 2.2vw, 25px);
+    border-left: 2px solid #6fcad4;
+    background: #0a1626;
+  }
+  .ai-pilot__outlook .eyebrow { margin-bottom: 5px; }
+  @media (max-width: 740px) {
+    .ai-pilot__grid {
+      --motif-width: 222px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ai-pilot__connector { display: none; }
+  }
+</style>
